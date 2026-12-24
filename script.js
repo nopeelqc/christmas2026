@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  // ------------------------------------------------------- 3D Scene Constants
   const TREE_H = 2.85;
   const BASE_Y = -1.32;
   const CAM_DIST = 8.4;
@@ -24,7 +23,6 @@
   const materials = Object.values(MATERIALS);
   const BALL = PARTS.indexOf("ball");
   const LIGHT = PARTS.indexOf("light");
-  // Deterministic PRNG (Mulberry32)
   function createRng(seed) {
     let s = seed >>> 0;
     function random() {
@@ -47,7 +45,6 @@
     return v < min ? min : v > max ? max : v;
   }
 
-  // Tree geometry adapted from ASCII Christmas Tree by JooJhome.
   const TREE_TIMING = {
     trunk: [0, 0.55],
     needles: [0.4, 2.75],
@@ -59,7 +56,6 @@
   };
 
   function buildTree(add, rng) {
-    // --- trunk
     let [a0, a1] = TREE_TIMING.trunk;
     for (let i = 0; i < 650; i++) {
       const h = rng() * 1.9, a = rng() * TAU, rad = 0.16 - 0.08 * h / 1.9;
@@ -69,7 +65,6 @@
         'trunk', a0 + (a1 - a0) * h / 1.9);
     }
 
-    // --- needles: whorls of drooping branches, dense at the tips
     [a0, a1] = TREE_TIMING.needles;
     const tips = [];
     for (let i = 0; i < 24; i++) {
@@ -92,7 +87,6 @@
       }
     }
 
-    // --- snow settles on the branches
     [a0, a1] = TREE_TIMING.snow;
     for (const [dx, dz, y, L] of tips) {
       for (let k = 0; k < 7; k++) {
@@ -103,7 +97,6 @@
       }
     }
 
-    // --- garland: a gold spiral that swags between the turns
     [a0, a1] = TREE_TIMING.garland;
     for (let i = 0; i < 1450; i++) {
       const u = i / 1450, a = TAU * 3.6 * u;
@@ -113,7 +106,6 @@
         [1, 0.76, 0.28], 'garland', a0 + (a1 - a0) * u);
     }
 
-    // --- ornaments: shiny red and gold balls
     [a0, a1] = TREE_TIMING.ornaments;
     const ball = fib(82);
     const paint = [[0.86, 0.1, 0.1], [0.95, 0.7, 0.22], [0.8, 0.07, 0.09], [0.9, 0.14, 0.12]];
@@ -126,7 +118,6 @@
       }
     }
 
-    // --- lights: 170 warm bulbs that twinkle
     [a0, a1] = TREE_TIMING.lights;
     const bulb = [[1, 0.8, 0.38], [1, 0.88, 0.55], [1, 0.7, 0.3], [1, 0.94, 0.7]];
     for (let i = 0; i < 170; i++) {
@@ -137,7 +128,6 @@
         bulb[k], 'light', a0 + (a1 - a0) * i / 170);
     }
 
-    // --- gifts under the tree
     [a0, a1] = TREE_TIMING.gifts;
     const red = [0.78, 0.07, 0.1], gold = [0.95, 0.78, 0.3], blue = [0.12, 0.25, 0.8];
     const boxes = [[0.62, 0.78, 0.3, 0.26, red, gold], [-0.82, 0.6, 0.26, 0.32, blue, gold],
@@ -195,8 +185,8 @@
     };
   }
 
-  // ------------------------------------------------------- Canvas & Layout
   const canvas = document.getElementById("tree-canvas");
+  const bouquet = document.getElementById("bouquet");
   const ctx = canvas.getContext("2d", { alpha: false });
   const ground = createGround();
 
@@ -242,13 +232,17 @@
     ground.resize(view);
     snowman.resize(view);
     giftBox.resize(view, ground.surfaceY);
+    dancers.resize(view, ground.surfaceY);
     resetSnow();
+    if (bouquet.open) renderFrame(state.t, state.angle, 0);
   }
 
   const scene = buildScene();
   const drawSleigh = createSleigh();
   const snowman = createSnowman();
-  const giftBox = createGiftBox(document.querySelector(".gift-box"));
+  const giftButton = document.querySelector(".gift-box");
+  const dancers = createDancers(giftButton);
+  const giftBox = createGiftBox(giftButton);
 
   let snow = [];
 
@@ -288,7 +282,6 @@
     const freshContext = fresh.getContext("2d");
     const trackContext = tracks.getContext("2d");
     let width, height, crest, drop, brush, surface, topY, sweepArea;
-    // Track ages stay in floating point so fading never accumulates colour rounding errors.
     const spacing = 4;
     let depth, pixels, fadeLimit;
     let recovery = 0;
@@ -307,7 +300,6 @@
       height = h;
       const base = centerY - BASE_Y * Math.cos(TILT) * focal / (CAM_DIST - BASE_Y * Math.sin(TILT));
       const unit = focal / CAM_DIST;
-      // The far edge of the rotating gift ring projects above the trunk base.
       crest = base - 0.48 * unit;
       drop = Math.min(h * 0.09, w * 0.105, (h - crest) * 0.53);
       brush = clamp(Math.min(w, h) * 0.041, 21, 46);
@@ -328,7 +320,6 @@
       surface.lineTo(0, height);
       surface.closePath();
 
-      // Reserve the entire orbit for the tree and gifts. Only the brush uses this clip.
       const radiusX = 1.78 * unit + fontSize;
       const radiusY = 0.76 * unit + fontSize;
       const footprintY = base + 0.10 * unit;
@@ -338,7 +329,6 @@
       sweepArea.ellipse(centerX, footprintY, radiusX, radiusY, 0, 0, TAU);
       sweepArea.closePath();
 
-      // Feather the edge of the protected area and keep the centre fully untouched.
       for (let i = 0; i < depth.length; i++) {
         const x = (i % tracks.width + 0.5) * spacing;
         const y = topY + (Math.floor(i / tracks.width) + 0.5) * spacing;
@@ -366,7 +356,6 @@
         freshContext.fillStyle = grain() > 0.44 ? "rgba(255,255,255,0.24)" : "rgba(78,105,137,0.20)";
         freshContext.fillRect(x, y, 1 + grain() * 4, 0.6 + grain() * 0.65);
       }
-      // Bake a soft contact shadow into the snow once per layout.
       freshContext.save();
       freshContext.clip(surface);
       freshContext.translate(centerX, footprintY);
@@ -388,7 +377,6 @@
       const lengthSquared = dx * dx + dy * dy;
       if (!lengthSquared) return;
 
-      // Distance to the whole stroke segment gives a smooth trail even on fast swipes.
       const left = Math.max(0, Math.floor((Math.min(from.x, to.x) - brush) / spacing));
       const right = Math.min(tracks.width, Math.ceil((Math.max(from.x, to.x) + brush) / spacing));
       const first = Math.max(0, Math.floor((Math.min(from.y, to.y) - brush - topY) / spacing));
@@ -427,7 +415,6 @@
   }
 
   function createSnowman() {
-    // Cache the finished figure so each frame needs only a single cropped image.
     const image = document.createElement("canvas");
     const pen = image.getContext("2d");
     const columns = 39, rows = 32;
@@ -486,7 +473,6 @@
       const sideHeight = Math.min(unit * 1.52, (w / 2 - 1.72 * unit) * image.height / image.width);
       const x = besideTree ? w / 2 + 1.62 * unit + sideHeight * image.width / image.height / 2 : w * 0.81;
       bottom = besideTree ? ground.surfaceY(x) + unit * 0.65 : h * 0.97;
-      // In portrait the foreground tree can partly hide the snowman's left arm.
       height = besideTree ? sideHeight : Math.min(unit * 1.16, w * 0.34, h * 0.17);
       width = height * image.width / image.height;
       left = x - width / 2;
@@ -512,7 +498,6 @@
     ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
   }
 
-  // The star uses a finer ASCII grid so its five points stay visible above the tree.
   const starFacets = (() => {
     const vertices = Array.from({ length: 10 }, (_, i) => {
       const a = -Math.PI / 2 + TAU * i / 10;
@@ -605,7 +590,6 @@
 
     const { count, pos, norm, col, t0, part } = scene;
 
-    // 1. Project & depth-buffer into character grid
     for (let i = 0; i < count; i++) {
       if (t0[i] > t) continue;
 
@@ -634,7 +618,6 @@
       visiblePoint[cell] = i;
     }
 
-    // Draw the sky and snow behind the ASCII foreground.
     for (const flake of snow) {
       const x = flake.x * w;
       const y = flake.y * h;
@@ -647,8 +630,8 @@
     }
     drawSleigh(ctx, view, visiblePoint, t);
     snowman.draw(t);
+    dancers.draw(ctx);
 
-    // Shade only the nearest point in each character cell.
     ctx.strokeStyle = "#081326";
     ctx.lineWidth = Math.max(1.25, cellH * 0.17);
     ctx.lineJoin = "round";
@@ -658,7 +641,6 @@
       const kind = part[i];
       const material = materials[kind];
       const pIdx = i * 3;
-      // The key light stays upper-left as the branches rotate through it.
       const nx = norm[pIdx] * ca + norm[pIdx + 2] * sa;
       const nz = -norm[pIdx] * sa + norm[pIdx + 2] * ca;
       const ny = norm[pIdx + 1];
@@ -690,8 +672,8 @@
     drawStar(t, ct, st);
   }
 
-  // Controls: SPACE = pause, R = replay build-up, Drag = rotate
   window.addEventListener("keydown", function (e) {
+    if (bouquet.open) return;
     if (e.code === "Space") {
       if (e.target instanceof HTMLButtonElement) return;
       e.preventDefault();
@@ -732,8 +714,17 @@
   const FRAME_INTERVAL = 1000 / 30;
   let lastRenderMs = 0;
 
+  document.addEventListener("visibilitychange", () => {
+    dancers.setPlaying(!document.hidden && !bouquet.open && !state.paused);
+  });
+
   function tick(now) {
     requestAnimationFrame(tick);
+    dancers.setPlaying(!document.hidden && !bouquet.open && !state.paused);
+    if (bouquet.open) {
+      state.lastMs = now;
+      return;
+    }
     if (now - lastRenderMs < FRAME_INTERVAL) return;
     lastRenderMs = now - ((now - lastRenderMs) % FRAME_INTERVAL);
 

@@ -1,4 +1,3 @@
-// Sleigh, reindeer and waving rider adapted from ASCII Christmas Tree by JooJhome.
 function createSleigh() {
   "use strict";
 
@@ -39,10 +38,8 @@ function createSleigh() {
     const c = spriteContext, bob = Math.sin(t * 6) * 3;
     c.clearRect(0, 0, SPRITE_WIDTH, SPRITE_HEIGHT);
     c.lineCap = 'round'; c.lineJoin = 'round';
-    // reins
     c.strokeStyle = '#e8b94a'; c.lineWidth = 2.5;
     c.beginPath(); c.moveTo(214, 150); c.quadraticCurveTo(270, 140 + bob, 318, 136 + bob); c.lineTo(400, 128 - bob); c.stroke();
-    // two reindeer, the lead one has the red nose
     [[300, bob], [384, -bob]].forEach(([rx, rb], k) => {
       const ry = 160 + rb - k * 8, leg = Math.sin(t * 11 + k * 1.4);
       c.strokeStyle = '#6e4428'; c.lineWidth = 6;
@@ -63,10 +60,8 @@ function createSleigh() {
       if (k === 1) { nose.x = rx + 58; nose.y = ry - 37; c.fillStyle = '#ff3b30'; c.beginPath(); c.arc(nose.x, nose.y, 6, 0, TAU); c.fill(); }
       else { c.fillStyle = '#3a2418'; c.beginPath(); c.arc(rx + 58, ry - 37, 4, 0, TAU); c.fill(); }
     });
-    // gift sack behind JooJhome
     c.fillStyle = '#7a3fc0'; c.beginPath(); c.ellipse(52, 118, 30, 36, -0.3, 0, TAU); c.fill();
     c.fillStyle = '#e8b94a'; c.fillRect(30, 70, 22, 22); c.fillStyle = '#2f6fd0'; c.fillRect(54, 64, 20, 26);
-    // JooJhome waving, in a Santa hat
     c.save();
     c.beginPath();
     c.rect(0, 0, SPRITE_WIDTH, 180);
@@ -81,7 +76,6 @@ function createSleigh() {
     c.fillStyle = '#f6f2ea';
     c.beginPath(); c.ellipse(jx(208), jy(108) + hy, 98 * riderScale, 20 * riderScale, -0.05, 0, TAU); c.fill();
     c.beginPath(); c.arc(jx(332), jy(114) + hy, 17 * riderScale, 0, TAU); c.fill();
-    // the sleigh in front
     c.fillStyle = '#c4202a'; c.beginPath();
     c.moveTo(36, 104); c.quadraticCurveTo(26, 186, 70, 196); c.lineTo(196, 196);
     c.quadraticCurveTo(240, 192, 240, 146); c.quadraticCurveTo(240, 126, 222, 130);
@@ -109,7 +103,6 @@ function createSleigh() {
     const left = pathX(progress);
     const top = pathY(progress);
 
-    // Let the last letters finish crossing the screen after the runners exit.
     const fontSize = Math.min(32, width * 0.083);
     const textRight = left - 6 * scale;
     if (textRight > 0 && textRight < w + fontSize * GREETING.length) {

@@ -1,0 +1,85 @@
+#bouquet {
+  --bouquet-x: max(-21.5vw, -30.5dvh);
+  --letter-x: min(26.5vw, 33.5dvh);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(ellipse at center, #ffb06818, transparent 65%);
+  overflow: hidden;
+}
+
+#bouquet[open] {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+#bouquet::backdrop {
+  background: rgba(4, 6, 18, 0.68);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.bouquet-stage {
+  grid-area: 1 / 1;
+  position: relative;
+  isolation: isolate;
+  width: min(98vw, 63vh);
+  width: min(98vw, 63dvh);
+  aspect-ratio: 2 / 3;
+}
+
+.bouquet-stage canvas {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+}
+
+.bouquet-stage .loose-petal {
+  left: 50%;
+  top: 50%;
+}
+
+.bouquet-stage.assembled .assembly-layer {
+  display: none;
+}
+
+.show-letter .finished-bouquet {
+  transform: translateX(var(--bouquet-x)) scale(var(--bouquet-scale));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .show-letter .finished-bouquet {
+    animation: slide-bouquet 900ms cubic-bezier(.22,.7,.25,1) both;
+  }
+}
+
+@keyframes slide-bouquet {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translateX(var(--bouquet-x)) scale(var(--bouquet-scale)); }
+}
+
+.bouquet-close {
+  position: absolute;
+  z-index: 2;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #0c1228a8;
+  color: #fff4ec;
+  font: 28px/1 Arial, sans-serif;
+}
+
+.bouquet-close:hover,
+.bouquet-close:focus-visible {
+  background: #55344b;
+}

@@ -3,7 +3,6 @@
   transform: translate(-50%, -100%);
   border: 0;
   background: transparent;
-  cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }

@@ -4,6 +4,19 @@
   padding: 0;
 }
 
+:root {
+  --hat-cursor: url("assets/santa-hat.svg") 3 9;
+}
+
+body,
+#bouquet {
+  cursor: var(--hat-cursor), auto;
+}
+
+button {
+  cursor: var(--hat-cursor), pointer;
+}
+
 html,
 body {
   width: 100%;
@@ -16,10 +29,35 @@ body {
   display: block;
   width: 100vw;
   height: 100vh;
-  cursor: grab;
+  cursor: var(--hat-cursor), grab;
   touch-action: none;
 }
 
 #tree-canvas:active {
-  cursor: grabbing;
+  cursor: var(--hat-cursor), grabbing;
+}
+
+.sound-toggle {
+  position: fixed;
+  z-index: 2;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #fff4ec;
+  border: 1px solid #ffffff45;
+  border-radius: 50%;
+  background: #0c1228a8;
+}
+
+.sound-toggle:hover,
+.sound-toggle:focus-visible {
+  background: #55344b;
+}
+
+.sound-toggle:not(.playing) .sound-on,
+.sound-toggle.playing .sound-off {
+  display: none;
 }

@@ -3,17 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Christmas Tree 3D ASCII</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="components/gift-box/gift-box.css">
+  <title>Dear mh</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="canonical" href="https://nopeelqc.github.io/christmas2026/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Dear mh">
+  <meta property="og:url" content="https://nopeelqc.github.io/christmas2026/">
+  <meta property="og:image" content="https://nopeelqc.github.io/christmas2026/assets/dear-mh.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1020">
+  <meta property="og:image:height" content="1020">
+  <meta property="og:image:alt" content="Dear mh">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dear mh">
+  <meta name="twitter:image" content="https://nopeelqc.github.io/christmas2026/assets/dear-mh.png">
+  <link rel="stylesheet" href="styles.css?v=dear-mh-1">
+  <link rel="stylesheet" href="components/gift-box/gift-box.css?v=hat-1">
+  <link rel="stylesheet" href="components/bouquet/bouquet.css?v=hat-1">
+  <link rel="stylesheet" href="components/letter/letter.css?v=hat-1">
 </head>
 <body>
   <canvas id="tree-canvas" aria-label="Cây thông Noel 3D bằng ký tự ASCII và ông già Noel cưỡi xe tuần lộc"></canvas>
-  <button class="gift-box" type="button" aria-label="Hộp quà">
+  <audio id="sound" src="assets/sound.mp3?v=loop-1" preload="none" loop></audio>
+  <button class="sound-toggle" type="button" aria-label="Bật nhạc" title="Bật nhạc">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3z"/>
+      <path class="sound-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+      <path class="sound-off" d="m16 10 5 5m0-5-5 5"/>
+    </svg>
+  </button>
+  <button class="gift-box" type="button" aria-label="Mở hộp quà" aria-haspopup="dialog" aria-controls="bouquet">
     <canvas aria-hidden="true"></canvas>
   </button>
+  <dialog id="bouquet" closedby="none" aria-label="Bó hoa tulip hồng và phong thư">
+    <div class="bouquet-stage" role="img" aria-label="Bó 12 bông tulip hồng thắt nơ, vẽ bằng ký tự ASCII"></div>
+    <div class="letter">
+      <div class="envelope-back" aria-hidden="true"></div>
+      <div class="envelope-flap" aria-hidden="true"></div>
+      <article class="letter-paper" id="letter-paper" aria-label="Lời nhắn" tabindex="-1">
+        <div class="letter-lines">
+          <p>Đừng làm tui bùn nữa&nbsp;.<br>Còn 1 món quà nữa nhưng tui chưa làm xong&nbsp;, chờ xíuuuuu</p>
+        </div>
+      </article>
+      <div class="envelope-pocket" aria-hidden="true"></div>
+      <button class="letter-seal" type="button" aria-label="Mở thư" aria-controls="letter-paper">
+        <img src="components/bouquet/letter.png" alt="Phong thư màu kem, nhánh oải hương tím và dấu sáp đỏ khắc mh" draggable="false">
+      </button>
+    </div>
+    <button class="bouquet-close" type="button" aria-label="Đóng bó hoa" autofocus>×</button>
+  </dialog>
+  <script src="components/sound.js?v=loop-1" defer></script>
+  <script src="components/bouquet/cells.js" defer></script>
+  <script src="components/bouquet/bouquet.js?v=petals-1" defer></script>
   <script src="components/gift-box/gift-box.js" defer></script>
+  <script src="components/dancer.js?v=dog-1" defer></script>
   <script src="sleigh.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=dog-1" defer></script>
 </body>
 </html>

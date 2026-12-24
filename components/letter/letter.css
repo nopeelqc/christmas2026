@@ -1,0 +1,237 @@
+@font-face {
+  font-family: "Dancing Script";
+  src: url("fonts/DancingScript.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.letter {
+  --page-width: min(37vw, 48.5dvh);
+  --page-shift: 0px;
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  width: min(28.5vw, 30dvh);
+  min-width: 0;
+  aspect-ratio: 3 / 2;
+  transform: translateX(var(--letter-x));
+  visibility: hidden;
+  filter: drop-shadow(0 14px 22px #03051380);
+}
+
+.show-letter .letter {
+  visibility: visible;
+}
+
+.letter-seal {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: none;
+}
+
+.letter-seal img {
+  display: block;
+  width: 100%;
+  clip-path: inset(2% 1.6% round 0.6%);
+}
+
+.letter-seal:focus-visible {
+  outline: 2px solid #ffe1a2;
+  outline-offset: 4px;
+}
+
+.envelope-back, .envelope-pocket, .envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: url(open.png) center 96.8% / 140.15% 174.15% no-repeat;
+  border-radius: 1.5%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-pocket {
+  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+  top: auto;
+  bottom: 99.6%;
+  height: 69%;
+  background-size: 140.15% 252%;
+  background-position: center 2.6%;
+  clip-path: polygon(0 100%, 2.7% 90%, 48% 3%, 50% 1%, 52% 3%, 97.3% 90%, 100% 100%);
+  transform-origin: center bottom;
+}
+
+@property --unrolled {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+
+.letter-paper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--page-width);
+  aspect-ratio: 2 / 3;
+  transform: translate(calc(-50% + var(--page-shift)), -50%);
+  container-type: inline-size;
+  background: #f8e6c5 url(paper.png) center / cover;
+  clip-path: inset(0 0 calc(100% - var(--unrolled)) round 0.5%);
+  outline: none;
+  visibility: hidden;
+}
+
+.reading .letter-seal {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.reading .letter-paper {
+  visibility: visible;
+}
+
+.letter-lines {
+  position: absolute;
+  inset: 7% 9%;
+  color: #542c25;
+  font: 550 5.8cqw/8cqw "Dancing Script", "Segoe Script", cursive;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.letter-lines p {
+  padding-top: .65cqw;
+}
+
+.letter-lines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 calc(8cqw - 1px), #855d414d calc(8cqw - 1px) 8cqw);
+  pointer-events: none;
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .letter {
+    --page-width: min(80vw, 48.5dvh);
+    --page-shift: calc(1.5vw - var(--letter-x));
+  }
+
+  .reading .bouquet-stage {
+    opacity: .16;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .show-letter .letter {
+    animation: reveal-letter 600ms 650ms ease-out both;
+  }
+
+  .show-letter:not(.reading) .letter-seal img {
+    animation: rock-letter 3.2s 1.3s ease-in-out infinite;
+  }
+
+  .reading .bouquet-stage {
+    transition: opacity 600ms 1s;
+  }
+
+  .reading .letter-seal {
+    animation: break-seal 300ms ease-in forwards;
+  }
+
+  .reading .envelope-back, .reading .envelope-pocket, .reading .envelope-flap {
+    animation: lower-envelope 1.65s ease-in-out forwards;
+  }
+
+  .reading .envelope-flap {
+    animation: lower-envelope 1.65s ease-in-out forwards, lift-flap 600ms 150ms ease-in-out both;
+  }
+
+  .reading .letter-paper {
+    animation: extract-page 2.5s ease-in-out both;
+  }
+
+  .reading .letter-paper::after {
+    content: "";
+    position: absolute;
+    top: var(--unrolled);
+    left: 0;
+    width: 100%;
+    height: 7%;
+    transform: translateY(-100%);
+    background: linear-gradient(#ae734c, #ebc894 12%, #fff5d7 44%, #f6ddaf 72%, #c08d56);
+    box-shadow: 0 -1cqw 2cqw #78412347;
+    animation: flatten-edge 2.5s both;
+  }
+
+  .reading .letter-lines::before {
+    animation: draw-lines 750ms 2.5s ease-in-out both;
+  }
+
+  .reading .letter-lines p {
+    animation: write-message 1.1s 3.25s ease-out both;
+  }
+}
+
+@keyframes reveal-letter {
+  from { opacity: 0; visibility: hidden; transform: translateX(var(--letter-x)) scale(.94); }
+  to { opacity: 1; visibility: visible; transform: translateX(var(--letter-x)) scale(1); }
+}
+
+@keyframes rock-letter {
+  0%, 40%, 100% { transform: rotate(0deg); }
+  8%, 24% { transform: rotate(-1.4deg); }
+  16%, 32% { transform: rotate(1.1deg); }
+}
+
+@keyframes break-seal {
+  from { visibility: visible; opacity: 1; }
+  to { visibility: hidden; opacity: 0; }
+}
+
+@keyframes lift-flap {
+  from { transform: perspective(800px) rotateX(-180deg); }
+  to { transform: perspective(800px) rotateX(0deg); }
+}
+
+@keyframes lower-envelope {
+  0%, 62% { visibility: visible; opacity: 1; translate: 0 0; }
+  100% { visibility: hidden; opacity: 0; translate: 0 min(13vw, 14dvh); }
+}
+
+@keyframes extract-page {
+  0%, 26% {
+    width: 88%;
+    transform: translate(-50%, 6%);
+    --unrolled: 16%;
+  }
+  55% {
+    width: 88%;
+    transform: translate(-50%, -45%);
+    --unrolled: 26%;
+  }
+  68% {
+    width: var(--page-width);
+    transform: translate(calc(-50% + var(--page-shift)), -50%);
+    --unrolled: 26%;
+  }
+  100% { --unrolled: 100%; }
+}
+
+@keyframes flatten-edge {
+  0%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes draw-lines {
+  from { clip-path: polygon(0 0, 0 0, -100% 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 200% 0, 100% 100%, 0 100%); }
+}
+
+@keyframes write-message {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}

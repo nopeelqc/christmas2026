@@ -35,7 +35,6 @@ function createGiftBox(button) {
     ctx.lineWidth = Math.max(1.25, size * 0.17);
     ctx.lineJoin = "round";
 
-    // A finer grid keeps the two crossing ribbons on the foreshortened lid.
     ctx.save();
     ctx.scale(0.4, 0.4);
     for (let row = 0; row < 5; row++) {
@@ -47,7 +46,6 @@ function createGiftBox(button) {
     }
     ctx.restore();
 
-    // Back the narrow side with dark red so snow cannot show through the glyphs.
     ctx.beginPath();
     ctx.moveTo(13 * cell, 2 * size);
     ctx.lineTo(18 * cell, 0);
