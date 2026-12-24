@@ -1,0 +1,18 @@
+.gift-box {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift-box canvas {
+  display: block;
+}
+
+.gift-box:focus-visible {
+  outline: 2px solid #ffdc76;
+  outline-offset: 4px;
+}
